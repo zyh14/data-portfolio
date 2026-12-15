@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="曾雨寒的求职作品集。应用统计学硕士在读，展示增长漏斗、用户研究、模型评估和时序分析。">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>曾雨寒｜数据分析作品集</title>
+  <link rel="icon" href="./data/favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data/growth.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header class="site-header">
+  <div class="shell nav">
+    <a class="brand" href="#main" aria-label="曾雨寒，返回首页"><span class="mark" aria-hidden="true">Z</span><span>曾雨寒</span></a>
+    <nav aria-label="主导航">
+      <a href="#dashboard">运营看板</a><a href="#cases">项目案例</a><a href="#about">关于我</a>
+    </nav>
+    <a class="nav-contact" href="mailto:1146585955@qq.com">联系我 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> 数据分析 / 数据产品运营</p>
+      <h1 id="hero-title">把数据变成<br><em>可执行的决策</em></h1>
+      <p class="hero-desc">我是曾雨寒，中国地质大学（武汉）应用统计学研一。从 SQL 取数与指标核对，到用户研究、交互看板和建模评估。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#dashboard">体验运营看板 <span aria-hidden="true">↘</span></a>
+        <a class="button secondary" href="#cases">浏览项目 <span aria-hidden="true">↓</span></a>
+      </div>
+      <dl class="hero-tools"><dt>常用工具</dt><dd>SQL</dd><dd>Excel</dd><dd>Python</dd><dd>Tableau</dd></dl>
+    </div>
+    <a class="hero-visual" href="#dashboard" aria-label="跳转到绿色行动增长看板">
+      <span class="hero-visual-top"><span><i></i> 绿色行动增长看板</span><small>模拟数据</small></span>
+      <span class="hero-number"><strong id="hero-rate">—</strong><span>首个行动激活率</span></span>
+      <canvas id="hero-chart" aria-hidden="true"></canvas>
+      <span class="hero-visual-bottom"><span>访问 → 注册 → 首个绿色行动</span><span aria-hidden="true">↗</span></span>
+    </a>
+  </section>
+
+  <section class="dashboard-section" id="dashboard" aria-labelledby="dash-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><p class="eyebrow"><span></span> 交互作品</p><h2 id="dash-title">绿色行动增长看板</h2>
+        <p>沿着低碳调研中的意愿与行动落差，设计一套从获客、激活到留存的运营监测。</p></div>
+        <span class="source-badge demo">模拟数据</span>
+      </div>
+      <div class="dashboard">
+        <div class="dash-nav">
+          <div class="filters" aria-label="看板筛选">
+            <label>渠道 <select id="channel"><option value="all">全部渠道</option><option value="community">社群推荐</option><option value="content">内容自然流量</option><option value="paid">付费推广</option></select></label>
+            <label>访问周期 <select id="period"><option value="8">全部 8 周</option><option value="4">最近 4 周</option><option value="2">最近 2 周</option></select></label>
+          </div>
+          <button class="button secondary small" id="download" type="button">导出当前数据 <span aria-hidden="true">↓</span></button>
+        </div>
+        <p class="dash-range" id="range"></p>
+        <div class="kpis" id="kpis" aria-live="polite"></div>
+        <div class="dash-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h3>转化漏斗</h3><p>按同一批首次访问用户追踪</p></div></div>
+            <div class="funnel" id="funnel"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h3>周度趋势</h3><p>按首次访问所在周归组</p></div><label class="sr-only" for="trend-metric">趋势指标</label><select id="trend-metric"><option value="activation">行动激活率</option><option value="conversion">访客注册率</option><option value="retention">D7 留存率</option></select></div>
+            <div class="chart-frame"><canvas id="trend" aria-hidden="true"></canvas></div>
+            <details class="chart-table"><summary>查看趋势数据表</summary><div id="trend-table"></div></details>
+          </article>
+        </div>
+        <div class="insight"><span aria-hidden="true">↳</span><div><h3>运营解读</h3><p id="insight" aria-live="polite"></p></div></div>
+        <div class="dash-links"><a href="./analysis/funnel.sql" download>下载指标 SQL ↓</a><a href="./analysis/build_demo.py" download>下载数据生成脚本 ↓</a><button id="open-metrics" type="button">查看指标口径 ↗</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cases-section shell" id="cases" aria-labelledby="cases-title">
+    <div class="section-head">
+      <div><p class="eyebrow"><span></span> 真实项目</p><h2 id="cases-title">项目案例</h2><p>从问卷与用户洞察，到预测模型的评估和风险监测。</p></div>
+      <div class="chips" role="group" aria-label="筛选项目">
+        <button type="button" data-category="all" aria-pressed="true">全部</button>
+        <button type="button" data-category="research" aria-pressed="false">用户研究</button>
+        <button type="button" data-category="model" aria-pressed="false">建模分析</button>
+      </div>
+    </div>
+    <div class="case-grid">
+      <article class="case-card" data-case="research">
+        <div class="case-art art-survey">
+          <span>正式调研有效样本</span><strong>557<small> / 595</small></strong>
+          <div class="art-bar"><i></i></div><span>93.6% 有效回收率</span>
+        </div>
+        <div class="case-copy"><p class="case-type">用户研究 <span>·</span> 省二等奖</p><h3>南昌居民低碳消费调研</h3><p>从五维问卷和回归分析看，低碳意愿如何与实际消费行为相关。</p><button type="button" data-dialog="survey-details">阅读案例 <span aria-hidden="true">↗</span></button></div>
+      </article>
+      <article class="case-card" data-case="model">
+        <div class="case-art art-water">
+          <span>一日预测 RMSE</span><strong>−20.5<small>%</small></strong>
+          <div class="art-compare"><i></i><i></i></div><span>七一水库 · 对比单一 SVR</span>
+        </div>
+        <div class="case-copy"><p class="case-type">预测评估 <span>·</span> 江西赛区三等奖</p><h3>双水库水位预测</h3><p>比较不同水库、预测周期和误差指标，判断集成模型在哪些场景更适用。</p><button type="button" data-dialog="water-details">比较模型 <span aria-hidden="true">↗</span></button></div>
+      </article>
+      <article class="case-card" data-case="model">
+        <div class="case-art art-carbon">
+          <span>广东碳市场</span><strong>2015<small>–</small>2024</strong>
+          <div class="art-flow"><span>平稳性</span><b aria-hidden="true">→</b><span>残差</span><b aria-hidden="true">→</b><span>波动</span></div><span>成交价与条件波动</span>
+        </div>
+        <div class="case-copy"><p class="case-type">时序分析 <span>·</span> 课程项目</p><h3>广东碳价与波动分析</h3><p>用 ARIMA 建模价格均值，用 GARCH 刻画波动，以残差诊断检验模型。</p><button type="button" data-dialog="carbon-details">阅读案例 <span aria-hidden="true">↗</span></button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-section" id="about" aria-labelledby="about-title">
+    <div class="shell about">
+      <div><p class="eyebrow"><span></span> 关于我</p><h2 id="about-title">曾雨寒</h2><p>中国地质大学（武汉）应用统计学硕士在读，求职方向为数据分析和数据产品运营。每周可实习 5 天，可长期实习。</p><a class="button primary" href="mailto:1146585955@qq.com">邮件联系 <span aria-hidden="true">↗</span></a></div>
+      <dl class="skill-grid"><div><dt>取数与核对</dt><dd>MySQL 多表 JOIN、CTE、窗口函数，Excel Power Query 与透视表</dd></div><div><dt>指标与可视化</dt><dd>转化漏斗、渠道归因、D7 留存，Tableau 参数与联动筛选</dd></div><div><dt>统计与建模</dt><dd>Python / R，问卷信效度、回归、聚类、时间序列与模型评估</dd></div></dl>
+    </div>
+  </section>
+</main>
+<footer><div class="shell footer"><span>曾雨寒 · 数据分析作品集</span><a href="#main">返回顶部 ↑</a></div></footer>
+
+<dialog id="metrics-details" aria-labelledby="metrics-title">
+  <div class="modal">
+    <button class="close" type="button" aria-label="关闭">×</button>
+    <p class="eyebrow"><span></span> 运营看板</p><h2 id="metrics-title">指标口径</h2>
+    <dl class="definitions">
+      <dt>首次访问人数</dt><dd>按唯一用户去重，以首次访问渠道归因、以首次访问日期所在周归组。日期按演示数据中的统一时区处理。</dd>
+      <dt>访客注册率</dt><dd>首次访问后 24 小时内完成注册的去重人数 ÷ 首次访问人数。</dd>
+      <dt>行动激活率</dt><dd>注册后 24 小时内完成至少一次绿色行动的去重人数 ÷ 注册人数。</dd>
+      <dt>D7 留存率</dt><dd>在注册日后的第 7 个自然日有活跃事件的注册人数 ÷ 已满观察窗的注册人数。本演示各队列均已完整观察。</dd>
+      <dt>汇总和比较</dt><dd>使用汇总后的人数计算比率。渠道比较按所选周期的总量计算，漏斗第三步为注册到激活的转化。</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog id="survey-details" aria-labelledby="survey-title">
+  <div class="modal">
+    <button class="close" type="button" aria-label="关闭">×</button>
+    <p class="eyebrow"><span></span> 全国大学生能源经济学术创意大赛</p><h2 id="survey-title">南昌居民低碳消费调研</h2>
+    <p>围绕低碳认知、意愿和行为的落差，分析哪些因素和实际消费行为相关。我参与问卷设计、清洗和统计分析。</p>
+    <dl class="definitions">
+      <dt>样本与质量</dt><dd>团队正式调查回收 595 份，有效 557 份。正式问卷整体 Cronbach’s α 为 0.866。预调查 KMO 为 0.918。</dd>
+      <dt>分析路径</dt><dd>基于消费行为、环境价值观、行为意愿、行为态度和感知行为控制设计量表。使用 SPSS 做探索性因子分析，并结合多元回归和二元 Logistic 回归检验变量关系。</dd>
+      <dt>发现和后续验证</dt><dd>样本中低碳意愿与行为的关联较强，实际行动仍存在提升空间。运营上可针对有意愿但未行动的人群测试简化引导，并以首个行动完成率为主指标。问卷与回归支持关联判断，干预效果需要实验验证。</dd>
+    </dl>
+    <p class="source-note">来源　参赛报告《低碳消费，绿韵南昌》，正式调查及回归分析章节。</p>
+  </div>
+</dialog>
+<dialog id="water-details" aria-labelledby="water-title">
+  <div class="modal">
+    <button class="close" type="button" aria-label="关闭">×</button>
+    <p class="eyebrow"><span></span> 全国大学生统计建模大赛</p><h2 id="water-title">双水库水位预测</h2>
+    <p>团队用 K-means 加权子抽样、粒子群调参与 SVR 集成开展预测。我参与日水位数据处理、特征构造和模型比较。</p>
+    <div class="filters water-filters">
+      <label>水库 <select id="reservoir"><option value="qiyi">七一水库</option><option value="libu">里布水库</option></select></label>
+      <label>周期 <select id="horizon"><option value="1">预测 1 天</option><option value="3">预测 3 天</option></select></label>
+      <label>误差 <select id="error-metric"><option value="0">RMSE（米）</option><option value="1">MAE（米）</option><option value="2">MAPE（%）</option></select></label>
+    </div>
+    <div id="water-results" aria-live="polite"></div>
+    <p class="source-note">来源　参赛论文《基于聚类加权子抽样SVR集成模型的水库水位预测研究》，表 1–3。误差越低越好。</p>
+  </div>
+</dialog>
+<dialog id="carbon-details" aria-labelledby="carbon-title">
+  <div class="modal">
+    <button class="close" type="button" aria-label="关闭">×</button>
+    <p class="eyebrow"><span></span> 时间序列分析课程</p><h2 id="carbon-title">广东碳价与波动分析</h2>
+    <p>5 人小组以广东碳市场省级核证减排量成交价为样本，分析价格变化与波动。我参与该课程项目。</p>
+    <dl class="definitions">
+      <dt>数据与质量</dt><dd>样本覆盖 2015 年 5 月至 2024 年 4 月。报告采用低价交易筛除、缺口处理和连续序列检查，为时序建模准备数据。</dd>
+      <dt>建模与诊断</dt><dd>通过平稳性检验和信息准则识别 ARIMA 模型，对残差检验 ARCH 效应，再用 GARCH 模型估计条件方差。</dd>
+      <dt>监测应用</dt><dd>看板可把成交价趋势与波动指标并列，帮助识别需要进一步排查的时段。用于实际预警前，应按时间顺序做样本外回测，并记录政策或交易规则变化。</dd>
+    </dl>
+    <p class="source-note">来源　时间序列分析课程项目终稿，数据特征、残差诊断与波动模型章节。</p>
+  </div>
+</dialog>
+</body>
+</html>
