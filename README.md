@@ -20,3 +20,9 @@
 - 增长看板基于 2025 年 7 月至 8 月的模拟事件，展示以低碳调研为灵感设计的运营分析。渠道、转化及留存数字均为模拟。
 - 运行 python analysis/build_demo.py 可在 SQLite 中重建模拟事件，并以 funnel.sql 计算每周和各渠道的分子、分母，更新 data/growth.js。Python 3 标准库即可运行。
 - 案例展示源自团队调研、建模竞赛和课程材料中的汇总结果与方法。页面注明来源及指标口径。
+
+## 电商 RFM 分层
+
+- rfm.html 展示八类客户分层和月度复购客占比。网站发布的是汇总统计。
+- 数据来源为 Daqing Chen 的 [Online Retail II](https://doi.org/10.24432/C5CG6D)，取 Year 2010-2011 工作表。数据许可证为 CC BY 4.0。
+- analysis/rfm_mysql.sql 为 MySQL 8.0 查询。复算网站汇总时先安装 openpyxl，然后运行 python analysis/build_rfm.py path/to/online_retail_II.xlsx，脚本使用 SQLite 并更新 data/rfm.js。

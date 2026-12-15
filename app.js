@@ -206,3 +206,13 @@ renderDashboard();
 renderWater();
 new ResizeObserver(() => drawChart(byId("hero-chart"), heroSeries)).observe(byId("hero-chart"));
 new ResizeObserver(() => drawChart(byId("trend"), trendSeries, activeWeeks)).observe(byId("trend"));
+
+const rfmHeroBars = document.querySelector(".art-bars-rfm");
+const rfmTotalCustomers = byId("rfm-hero-number");
+rfmTotalCustomers.textContent = number.format(rfmData.meta.customers);
+const largestSegmentSales = Math.max(...rfmData.segments.map((segment) => segment.sales));
+rfmData.segments.forEach((segment) => {
+  const bar = document.createElement("i");
+  bar.style.height = pct(segment.sales / largestSegmentSales);
+  rfmHeroBars.append(bar);
+});
