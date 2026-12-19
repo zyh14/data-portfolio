@@ -4,29 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>电商 RFM 客户分层｜曾雨寒数据分析作品集</title>
-<meta name="description" content="基于 UCI Online Retail II 真实交易数据，用 RFM 模型划分八类客户，比较销量与人数占比，并设计分群运营和验证指标。">
+<meta name="description" content="基于 UCI Online Retail II 真实交易数据，用 RFM 模型划分八类客户，比较购买金额与人数占比，并设计分群运营和验证指标。">
 <link rel="icon" href="./data/favicon.png">
 <link rel="stylesheet" href="./styles.css">
 <script defer src="./data/rfm.js"></script>
 <script defer src="./rfm.js"></script>
 </head>
-<body>
+<body class="retail">
 <a href="#main" class="skip">跳到正文</a>
 <header class="site-header"><div class="shell nav">
-  <a href="./index.html" class="brand"><span class="mark" aria-hidden="true">Z</span><span>曾雨寒</span></a>
-  <nav aria-label="项目导航"><a href="./index.html#cases">项目案例</a><a href="#rfm-method">分析口径</a></nav>
+  <a href="./index.html" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Yuhan Zeng</span></a>
+  <nav aria-label="项目导航"><a href="./index.html#cases">项目案例</a><a href="#cohort">队列复购</a><a href="#rfm-method">分析口径</a></nav>
   <a class="nav-contact" href="./index.html">作品集首页 <span aria-hidden="true">↗</span></a>
 </div></header>
 <main id="main">
   <section class="shell rfm-intro" aria-labelledby="rfm-title">
-    <div><p class="eyebrow"><span></span> 电商数据分析与运营</p><h1 id="rfm-title">电商 RFM<br><em>客户分层</em></h1>
-      <p class="hero-desc">比较各类客户的人数与购买金额，识别值得优先验证的留存、复购和召回策略。</p>
+    <div><p class="eyebrow"><span></span> RFM 客户分析</p><h1 id="rfm-title">电商客户分层<br><em>与复购分析</em></h1>
+      <p class="hero-desc">从 54 万条零售明细中识别高价值客户，按首购月份追踪复购，区分老客贡献和新客回访。</p>
       <div class="hero-actions"><a href="#rfm-dashboard" class="button primary">探索分层结果 <span aria-hidden="true">↓</span></a><a href="./analysis/rfm_mysql.sql" class="button secondary" download>下载 MySQL 查询 <span aria-hidden="true">↓</span></a></div>
     </div>
     <div class="rfm-intro-summary">
-      <span class="source-badge">UCI 真实交易数据</span>
+      <span class="source-badge">UCI Online Retail II</span>
       <strong id="rfm-share">—</strong>
-      <p>四类「重要」客户贡献的购买金额占比</p>
+      <p>消费金额排名前 40% 的客户贡献的金额占比</p>
+      <div class="share-bars" id="share-bars"></div>
       <span id="rfm-source-time"></span>
     </div>
   </section>
@@ -34,6 +35,7 @@
     <div class="section-head"><div><p class="eyebrow"><span></span> 交易汇总</p><h2 id="rfm-dash-title">分层与复购看板</h2><p>选择一个客户层，在图上对比其规模和贡献，并查看对应运营策略。</p></div></div>
     <div class="dashboard rfm-dashboard">
       <div class="kpis" id="rfm-kpis"></div>
+      <p class="callout">高消费组中，936 名客户近期购买过且下单频繁。他们占全部客户的 21.7%，贡献 64.5% 的购买金额。另有 411 名重要保持客户，距最近一次购买平均已有 79.4 天，可优先测试召回。</p>
       <div class="dash-grid rfm-grid">
         <article class="panel" aria-labelledby="rfm-segment-title">
           <div class="panel-head"><div><h3 id="rfm-segment-title">八类客户结构</h3><p><span class="legend-swatch"></span> 购买金额占比　<span class="legend-swatch count"></span> 人数占比</p></div>
@@ -43,26 +45,38 @@
           <div id="rfm-segments" class="segment-list" role="group" aria-label="选择客户分层"></div>
         </article>
         <article class="panel rfm-action" aria-labelledby="rfm-action-title" aria-live="polite">
-          <p class="eyebrow"><span></span> 客户层画像</p><h3 id="rfm-action-title"></h3>
+          <p class="eyebrow"><span></span> 分群画像</p><h3 id="rfm-action-title"></h3>
           <div id="rfm-action-content"></div>
         </article>
       </div>
       <article class="panel rfm-monthly" aria-labelledby="rfm-month-title">
         <div class="panel-head"><div><h3 id="rfm-month-title">月度复购客占比</h3><p>当月购买者中，首次观测到购买早于本月的客户占比。图表展示 2011 年 1–11 月。</p></div></div>
-        <ol id="rfm-months" class="month-chart" aria-label="各月复购客占比"></ol>
+        <div class="month-scroll"><ol id="rfm-months" class="month-chart" aria-label="各月复购客占比"></ol></div>
         <details class="chart-table"><summary>查看月度数据表</summary><div id="rfm-table"></div></details>
       </article>
-      <div class="dash-links"><button type="button" id="rfm-export">下载分层汇总 CSV ↓</button><a href="./analysis/build_rfm.py" download>下载复算脚本 ↓</a><a href="./analysis/rfm_mysql.sql" download>下载 MySQL 查询 ↓</a></div>
+      <article id="cohort" class="panel cohort">
+        <div class="panel-head"><h3>首购队列复购率</h3>
+          <div class="switch" role="group" aria-label="队列展示口径">
+            <button data-mode="ratio" aria-pressed="true">比例</button>
+            <button data-mode="count" aria-pressed="false">人数</button>
+          </div>
+        </div>
+        <p>按样本内首次购买月分组。M1 表示次月，M2 表示首购后第 2 个月，以此类推。颜色越亮，复购率越高。空白代表观察期不足。</p>
+        <div class="table-wrap"><table id="cohort-grid"></table></div>
+        <output id="cohort-detail" aria-live="polite"></output>
+        <p class="cohort-note">2011 年 11 月的 1,655 名购买者中，1,333 人此前买过，占 80.5%。而 10 月首次购买的 357 人中，只有 85 人在 11 月复购，占 23.8%。评估首购后的运营效果，应观察后一个指标。</p>
+      </article>
+      <div class="dash-links"><button type="button" id="export-cohorts">下载队列数据 CSV ↓</button><button type="button" id="rfm-export">下载分层汇总 CSV ↓</button><a href="./analysis/build_rfm.py" download>下载复算脚本 ↓</a><a href="./analysis/rfm_mysql.sql" download>下载 MySQL 查询 ↓</a></div>
     </div>
   </div></section>
   <section class="shell rfm-method" id="rfm-method" aria-labelledby="rfm-method-title">
     <div class="section-head"><div><p class="eyebrow"><span></span> 分析口径</p><h2 id="rfm-method-title">从交易表到运营分群</h2></div></div>
     <div class="rubric">
-      <article class="panel"><h3>数据清洗</h3><p>取工作簿的 Year 2010-2011 表。使用正数量、正单价、有客户 ID、非取消、五位数字商品编码共同定义可归因的购买。保留的数据用于分析购买金额，未与退款抵扣。</p></article>
+      <article class="panel"><h3>数据清洗</h3><p>取工作簿的 Year 2010-2011 表。仅保留数量和单价均为正、有客户 ID、未取消且商品编码恰为五位数字的记录。带字母后缀的商品也会被排除。购买金额按正向交易汇总，尚未扣除退款。</p></article>
       <article class="panel"><h3>指标与分位</h3><p>R 为距快照日的天数，F 为去重发票数，M 为累计购买金额。快照日取末笔纳入交易后一日。每个维度按 NTILE(5) 打分，4–5 分为高，1–3 分为低，使用客户 ID 打破同值排序。</p></article>
-      <article class="panel"><h3>解读与验证</h3><p>分位阈值受样本和并列值影响，可用固定阈值做敏感性比较。分析期首月受历史缺失影响、末月仅覆盖至 9 日，因此仅在月度曲线中省略。推荐动作用分层随机留出组验证增量贡献，历史金额无法确定触达回报。</p></article>
+      <article class="panel"><h3>解读与验证</h3><p>分位阈值受样本和并列值影响，可用固定阈值做敏感性比较。首月无法识别更早的购买，末月仅覆盖至 9 日。队列热力图从 2010 年 12 月起算，观察至 2011 年 11 月。建议通过分层随机实验评估召回增量与成本。</p></article>
     </div>
-    <p class="source-note">数据来源　Daqing Chen，Online Retail II（2012），UCI Machine Learning Repository。基于 CC BY 4.0 数据计算汇总。<a href="https://doi.org/10.24432/C5CG6D">查看数据及许可 ↗</a></p>
+    <p class="source-note">数据来源　Daqing Chen，Online Retail II（2012），UCI Machine Learning Repository。基于 CC BY 4.0 数据计算汇总。<a href="https://doi.org/10.24432/C5CG6D">查看数据及许可 ↗</a>。首页曲面按原始发票时间汇总 2011 年 1–11 月的交易。由近至远为月份，由左到右为小时。曲面采用插值，标注显示各月对应时段的原始汇总值。</p>
   </section>
 </main>
 <footer><div class="shell footer"><span>曾雨寒 · 数据分析作品集</span><a href="./index.html#cases">返回项目案例 ↑</a></div></footer>

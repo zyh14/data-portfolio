@@ -3,51 +3,178 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="曾雨寒的求职作品集。应用统计学硕士在读，展示增长漏斗、用户研究、模型评估和时序分析。">
-  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="曾雨寒的求职作品集。应用统计学硕士在读，展示电商客户分层与复购、渠道转化、用户研究和预测建模。">
+  <meta name="theme-color" content="#080e19">
   <title>曾雨寒｜数据分析作品集</title>
   <link rel="icon" href="./data/favicon.png">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./data/growth.js"></script>
   <script defer src="./data/rfm.js"></script>
+  <script defer src="./terrain.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
 <header class="site-header">
   <div class="shell nav">
-    <a class="brand" href="#main" aria-label="曾雨寒，返回首页"><span class="mark" aria-hidden="true">Z</span><span>曾雨寒</span></a>
+    <a href="#main" class="brand" aria-label="曾雨寒，返回首页"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Yuhan Zeng</span></a>
     <nav aria-label="主导航">
-      <a href="#cases">项目案例</a><a href="#dashboard">运营看板</a><a href="#about">关于我</a>
+      <a href="#main" aria-current="location">首页</a><a href="#cases">项目作品</a><a href="#dashboard">运营看板</a><a href="#about">关于我</a>
     </nav>
-    <a class="nav-contact" href="mailto:1146585955@qq.com">联系我 <span aria-hidden="true">↗</span></a>
+    <a class="contact-link" href="mailto:1146585955@qq.com"><span class="envelope" aria-hidden="true"></span>联系我</a>
+    <button class="menu" type="button" aria-expanded="false" aria-label="展开导航"><i></i><i></i></button>
   </div>
 </header>
 <main id="main">
-  <section class="hero shell" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow"><span></span> 数据分析 / 数据产品运营</p>
-      <h1 id="hero-title">把数据变成<br><em>可执行的决策</em></h1>
-      <p class="hero-desc">我是曾雨寒，中国地质大学（武汉）应用统计学研一。从 SQL 取数与指标核对，到用户研究、交互看板和建模评估。</p>
-      <div class="hero-actions">
-        <a class="button primary" href="./rfm.html">查看电商 RFM 案例 <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="#cases">浏览项目 <span aria-hidden="true">↓</span></a>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero-layout">
+      <div class="hero-copy">
+        <p class="availability"><span class="status-light"></span>可长期实习 <span class="sep"></span> 每周 5 天</p>
+        <h1 id="hero-title">曾雨寒</h1>
+        <p class="role">数据分析<span>与</span>产品运营</p>
+        <p class="hero-desc">中国地质大学（武汉）应用统计学硕士在读。<br>用 SQL 和 Python 分析客户价值、转化与留存，<br class="desktop-br">用交互看板呈现分析结论。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#cases">浏览项目 <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#dashboard"><span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>体验运营看板</a>
+        </div>
       </div>
-      <dl class="hero-tools"><dt>常用工具</dt><dd>SQL</dd><dd>Excel</dd><dd>Python</dd><dd>Tableau</dd></dl>
+      <figure class="terrain" aria-labelledby="terrain-caption">
+        <div class="plot-space" tabindex="0" role="group" aria-label="按月与小时汇总的交易曲面。按左右箭头切换小时，上下箭头切换月份，按 Esc 回到峰值。">
+          <canvas id="landscape" aria-hidden="true"></canvas>
+          <div class="terrain-label" id="peak" aria-live="polite"></div>
+          <div id="terrain-cursor" class="terrain-cursor" aria-live="polite" hidden></div>
+        </div>
+        <figcaption id="terrain-caption">
+          <span class="plot-name">电商交易分布<small>2011 年 1–11 月 · 按小时汇总</small></span>
+          <div class="plot-controls">
+            <div class="switch" role="group" aria-label="交易分布指标">
+              <button type="button" data-field="0" aria-pressed="true">订单</button>
+              <button type="button" data-field="1" aria-pressed="false">客户</button>
+              <button type="button" data-field="2" aria-pressed="false">金额</button>
+            </div>
+            <button type="button" class="motion" id="motion" aria-label="暂停动画" title="暂停动画"></button>
+          </div>
+        </figcaption>
+      </figure>
     </div>
-    <a class="hero-visual" href="#dashboard" aria-label="跳转到绿色行动增长看板">
-      <span class="hero-visual-top"><span><i></i> 绿色行动增长看板</span><small>模拟数据</small></span>
-      <span class="hero-number"><strong id="hero-rate">—</strong><span>首个行动激活率</span></span>
-      <canvas id="hero-chart" aria-hidden="true"></canvas>
-      <span class="hero-visual-bottom"><span>访问 → 注册 → 首个绿色行动</span><span aria-hidden="true">↗</span></span>
-    </a>
   </section>
-
+  <section class="cases-section shell" id="cases" aria-labelledby="cases-title">
+    <div class="section-head">
+      <div><h2 id="cases-title">项目作品</h2></div>
+      <div class="chips" role="group" aria-label="筛选项目">
+        <button type="button" data-category="all" aria-pressed="true">全部</button>
+        <button type="button" data-category="ops" aria-pressed="false">运营分析</button>
+        <button type="button" data-category="research" aria-pressed="false">用户研究</button>
+        <button type="button" data-category="model" aria-pressed="false">统计建模</button>
+      </div>
+    </div>
+    <div class="case-grid">
+      <article class="case-card mint" data-case="ops">
+        <div class="case-art">
+          <div class="art-value"><span>核心客户贡献</span><strong>64.5%</strong><small>占比按购买金额计算</small></div>
+          <canvas data-chart="rfm" aria-hidden="true"></canvas>
+        </div>
+        <div class="case-copy">
+          <p class="case-type">客户分层</p>
+          <h3><a class="case-link" href="./rfm.html">电商客户价值与复购分析<span aria-hidden="true">↗</span></a></h3>
+          <p>21.7% 的客户贡献了 64.5% 的购买金额。哪些客户值得优先维护？</p><div class="tools"><span>MySQL</span><span>RFM 分层</span><span>队列分析</span></div>
+        </div>
+      </article>
+      <article class="case-card iris" data-case="model">
+        <div class="case-art">
+          <div class="art-value"><span>长春房价预测</span><strong>0.817</strong><small>随机森林 R²</small></div>
+          <canvas data-chart="city" aria-hidden="true"></canvas>
+        </div>
+        <div class="case-copy">
+          <p class="case-type">预测建模</p>
+          <h3><button class="case-link" type="button" data-dialog="city-details">双城住房与服务韧性评估<span aria-hidden="true">↗</span></button></h3>
+          <p>对比四类房价模型，结合公共服务网点分布，识别两座城市的服务短板。</p><div class="tools"><span>Python</span><span>随机森林</span><span>熵权 TOPSIS</span></div>
+        </div>
+      </article>
+      <article class="case-card blue" data-case="ops">
+        <div class="case-art">
+          <div class="art-value"><span>行动激活率 · 模拟</span><strong>58.3%</strong><small>1,060 / 1,817 人</small></div>
+          <canvas data-chart="growth" aria-hidden="true"></canvas>
+        </div>
+        <div class="case-copy">
+          <p class="case-type">增长分析 · 模拟</p>
+          <h3><a class="case-link" href="#dashboard">绿色行动增长看板<span aria-hidden="true">↗</span></a></h3>
+          <p>对比三个获客渠道的注册、激活与第 7 日留存，定位用户流失环节。</p><div class="tools"><span>SQL</span><span>转化漏斗</span><span>渠道分析</span></div>
+        </div>
+      </article>
+      <article class="case-card leaf" data-case="research">
+        <div class="case-art">
+          <div class="art-value"><span>有效问卷</span><strong>557 份</strong><small>有效率 93.6%</small></div>
+          <canvas data-chart="survey" aria-hidden="true"></canvas>
+        </div>
+        <div class="case-copy">
+          <p class="case-type">用户调研</p>
+          <h3><button class="case-link" type="button" data-dialog="survey-details">南昌居民低碳消费调研<span aria-hidden="true">↗</span></button></h3>
+          <p>低碳意愿与实际消费有多大关联？从五个维度的问卷中寻找证据。</p><div class="tools"><span>SPSS</span><span>因子分析</span><span>回归分析</span></div>
+        </div>
+      </article>
+      <article class="case-card blue" data-case="model">
+        <div class="case-art">
+          <div class="art-value"><span>一日预测误差</span><strong>−20.5%</strong><small>七一水库 RMSE 相对 SVR</small></div>
+          <canvas data-chart="water" aria-hidden="true"></canvas>
+        </div>
+        <div class="case-copy">
+          <p class="case-type">模型评估</p>
+          <h3><button class="case-link" type="button" data-dialog="water-details">双水库水位预测<span aria-hidden="true">↗</span></button></h3>
+          <p>切换水库、预测周期与误差指标，检验模型排名是否稳定。</p><div class="tools"><span>K-means</span><span>SVR</span><span>误差分析</span></div>
+        </div>
+      </article>
+      <article class="case-card peach" data-case="research">
+        <div class="case-art">
+          <div class="art-value"><span>间接效应占比</span><strong>69.5%</strong><small>两条路径合计</small></div>
+          <canvas data-chart="market" aria-hidden="true"></canvas>
+        </div>
+        <div class="case-copy">
+          <p class="case-type">行为研究</p>
+          <h3><button class="case-link" type="button" data-dialog="market-details">大学生补偿式养生研究<span aria-hidden="true">↗</span></button></h3>
+          <p>结合 30 份访谈和 383 份问卷，检验内疚与身体焦虑的中介作用。</p><div class="tools"><span>AMOS</span><span>结构方程</span><span>Bootstrap</span></div>
+        </div>
+      </article>
+      <article class="case-card iris" data-case="model">
+        <div class="case-art">
+          <div class="art-value"><span>观测序列</span><strong>1,992 期</strong><small>广东碳市场</small></div>
+          <canvas data-chart="carbon" aria-hidden="true"></canvas>
+        </div>
+        <div class="case-copy">
+          <p class="case-type">时间序列</p>
+          <h3><button class="case-link" type="button" data-dialog="carbon-details">广东碳价与波动分析<span aria-hidden="true">↗</span></button></h3>
+          <p>价格预测均值趋稳，区间却在变宽。对比十个预测步的估计与不确定性。</p><div class="tools"><span>R</span><span>ARIMA</span><span>GARCH</span></div>
+        </div>
+      </article>
+      <article class="case-card mint" data-case="model">
+        <div class="case-art">
+          <div class="art-value"><span>测试集 MAE</span><strong>0.01547</strong><small>多层感知机回归</small></div>
+          <canvas data-chart="flood" aria-hidden="true"></canvas>
+        </div>
+        <div class="case-copy">
+          <p class="case-type">风险预测</p>
+          <h3><button class="case-link" type="button" data-dialog="flood-details">洪水风险评估与预测<span aria-hidden="true">↗</span></button></h3>
+          <p>比较三种模型的测试误差，评估增加模型复杂度带来的收益。</p><div class="tools"><span>Python</span><span>MLP</span><span>特征筛选</span></div>
+        </div>
+      </article>
+      <article class="case-card peach" data-case="model">
+        <div class="case-art">
+          <div class="art-value"><span>RMSE 降幅</span><strong>2.5%</strong><small>相对 PCA + 网格搜索</small></div>
+          <canvas data-chart="phos" aria-hidden="true"></canvas>
+        </div>
+        <div class="case-copy">
+          <p class="case-type">特征工程</p>
+          <h3><button class="case-link" type="button" data-dialog="phos-details">水质总磷浓度预测<span aria-hidden="true">↗</span></button></h3>
+          <p>比较降维后的三种调参方案，量化粒子群优化相对网格搜索的改善。</p><div class="tools"><span>PCA</span><span>PSO</span><span>XGBoost</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
   <section class="dashboard-section" id="dashboard" aria-labelledby="dash-title">
     <div class="shell">
       <div class="section-head">
-        <div><p class="eyebrow"><span></span> 交互作品</p><h2 id="dash-title">绿色行动增长看板</h2>
-        <p>沿着低碳调研中的意愿与行动落差，设计一套从获客、激活到留存的运营监测。</p></div>
+        <div><p class="eyebrow"><span></span> 渠道与转化</p><h2 id="dash-title">绿色行动增长看板</h2>
+        <p>基于模拟事件数据，追踪访客注册、完成首个绿色行动以及第 7 日留存的情况。</p></div>
         <span class="source-badge demo">模拟数据</span>
       </div>
       <div class="dashboard">
@@ -67,80 +194,59 @@
           </article>
           <article class="panel">
             <div class="panel-head"><div><h3>周度趋势</h3><p>按首次访问所在周归组</p></div><label class="sr-only" for="trend-metric">趋势指标</label><select id="trend-metric"><option value="activation">行动激活率</option><option value="conversion">访客注册率</option><option value="retention">D7 留存率</option></select></div>
-            <div class="chart-frame"><canvas id="trend" aria-hidden="true"></canvas></div>
+            <div class="chart-frame">
+              <canvas id="trend" aria-hidden="true"></canvas>
+              <div id="trend-points" aria-label="各周指标"></div>
+              <output id="point-tip" hidden></output>
+            </div>
             <details class="chart-table"><summary>查看趋势数据表</summary><div id="trend-table"></div></details>
           </article>
         </div>
+        <article class="panel bench">
+          <div class="panel-head"><div><h3>同周期渠道对比</h3><p>按列高亮最高值，点击渠道名称即可查看对应漏斗。</p></div></div>
+          <div class="table-wrap" id="benchmark"></div>
+        </article>
         <div class="insight"><span aria-hidden="true">↳</span><div><h3>运营解读</h3><p id="insight" aria-live="polite"></p></div></div>
+        <article class="panel scenario" id="scenario" aria-labelledby="scenario-title">
+          <div class="panel-head">
+            <div><h3 id="scenario-title">增长测算 · 优先改善哪一步？</h3><p>固定所选渠道与周期的访客数，调整两步转化率，比较激活人数的变化。</p></div>
+            <button type="button" id="reset-lift">恢复基准</button>
+          </div>
+          <div class="scenario-grid">
+            <div class="controls">
+              <label for="signup-lift">访客注册率 <output id="signup-value" for="signup-lift"></output></label>
+              <input type="range" min="0" max="10" step="0.5" value="2" id="signup-lift">
+              <label for="action-lift">行动激活率 <output id="action-value" for="action-lift"></output></label>
+              <input type="range" min="0" max="10" step="0.5" value="0" id="action-lift">
+            </div>
+            <div class="estimate" aria-live="polite">
+              <span>预计新增激活人数</span><strong id="increment"></strong>
+              <p id="projection"></p>
+            </div>
+          </div>
+          <p class="what-if" id="sensitivity"></p>
+          <p class="chart-note">测算公式为访客数 × 注册率 × 激活率，按未取整的比率计算。以上为模拟情景，实际增量需要随机对照实验验证。</p>
+        </article>
         <div class="dash-links"><a href="./analysis/funnel.sql" download>下载指标 SQL ↓</a><a href="./analysis/build_demo.py" download>下载数据生成脚本 ↓</a><button id="open-metrics" type="button">查看指标口径 ↗</button></div>
       </div>
     </div>
   </section>
 
-  <section class="cases-section shell" id="cases" aria-labelledby="cases-title">
-    <div class="section-head">
-      <div><p class="eyebrow"><span></span> 真实项目</p><h2 id="cases-title">项目案例</h2><p>覆盖电商客户分层、用户研究、城市评价和预测建模。</p></div>
-      <div class="chips" role="group" aria-label="筛选项目">
-        <button type="button" data-category="all" aria-pressed="true">全部</button>
-        <button type="button" data-category="ops" aria-pressed="false">运营分析</button>
-        <button type="button" data-category="research" aria-pressed="false">用户研究</button>
-        <button type="button" data-category="model" aria-pressed="false">建模分析</button>
-      </div>
-    </div>
-    <div class="case-grid">
-      <article class="case-card case-featured" data-case="ops">
-        <div class="case-art art-rfm"><span>可识别且符合清洗口径的客户</span><strong id="rfm-hero-number">4,314</strong><div class="art-bars-rfm" aria-hidden="true"></div><span>UCI Online Retail II · 真实交易数据</span></div>
-        <div class="case-copy"><p class="case-type">客户运营 · SQL 分层</p><h3>电商 RFM 客户分层</h3><p>交互对比八类客户的人数和购买金额，查看月度复购客占比，并下载复算材料。</p><a class="case-link" href="./rfm.html">进入分析看板 <span aria-hidden="true">↗</span></a></div>
-      </article>
-      <article class="case-card" data-case="research">
-        <div class="case-art art-survey">
-          <span>正式调研有效样本</span><strong>557<small> / 595</small></strong>
-          <div class="art-bar"><i></i></div><span>93.6% 有效回收率</span>
-        </div>
-        <div class="case-copy"><p class="case-type">用户研究 <span>·</span> 省二等奖</p><h3>南昌居民低碳消费调研</h3><p>从五维问卷和回归分析看，低碳意愿如何与实际消费行为相关。</p><button type="button" data-dialog="survey-details">阅读案例 <span aria-hidden="true">↗</span></button></div>
-      </article>
-      <article class="case-card" data-case="model">
-        <div class="case-art art-water">
-          <span>一日预测 RMSE</span><strong>−20.5<small>%</small></strong>
-          <div class="art-compare"><i></i><i></i></div><span>七一水库 · 对比单一 SVR</span>
-        </div>
-        <div class="case-copy"><p class="case-type">预测评估 <span>·</span> 江西赛区三等奖</p><h3>双水库水位预测</h3><p>比较不同水库、预测周期和误差指标，判断集成模型在哪些场景更适用。</p><button type="button" data-dialog="water-details">比较模型 <span aria-hidden="true">↗</span></button></div>
-      </article>
-      <article class="case-card" data-case="model">
-        <div class="case-art art-carbon">
-          <span>广东碳市场</span><strong>2015<small>–</small>2024</strong>
-          <div class="art-flow"><span>平稳性</span><b aria-hidden="true">→</b><span>残差</span><b aria-hidden="true">→</b><span>波动</span></div><span>成交价与条件波动</span>
-        </div>
-        <div class="case-copy"><p class="case-type">时序分析 <span>·</span> 课程项目</p><h3>广东碳价与波动分析</h3><p>用 ARIMA 建模价格均值，用 GARCH 刻画波动，以残差诊断检验模型。</p><button type="button" data-dialog="carbon-details">阅读案例 <span aria-hidden="true">↗</span></button></div>
-      </article>
-      <article class="case-card" data-case="research">
-        <div class="case-art art-survey"><span>有效问卷与有效访谈</span><strong>383<small> + 30</small></strong><div class="art-flow"><span>访谈编码</span><b aria-hidden="true">→</b><span>量表检验</span><b aria-hidden="true">→</b><span>路径分析</span></div></div>
-        <div class="case-copy"><p class="case-type">市场研究 · 结构方程</p><h3>大学生补偿式养生行为研究</h3><p>结合深度访谈、问卷和结构方程，分析睡前拖延、内疚与补偿行为之间的关联。</p><button type="button" data-dialog="market-details">阅读案例 <span aria-hidden="true">↗</span></button></div>
-      </article>
-      <article class="case-card" data-case="model">
-        <div class="case-art art-city"><span>长春与呼和浩特</span><strong>2<small> 座城市</small></strong><div class="art-flow"><span>住房市场</span><b aria-hidden="true">→</b><span>生活服务</span><b aria-hidden="true">→</b><span>城市韧性</span></div></div>
-        <div class="case-copy"><p class="case-type">指标体系 · 数维杯 D 题</p><h3>双城住房市场与服务韧性评估</h3><p>使用房价预测和多指标评价，定位城市服务与应急韧性的短板。</p><button type="button" data-dialog="city-details">阅读案例 <span aria-hidden="true">↗</span></button></div>
-      </article>
-      <article class="case-card" data-case="model">
-        <div class="case-art art-water"><span>洪水风险预测</span><strong>MLP</strong><div class="art-flow"><span>指标筛选</span><b aria-hidden="true">→</b><span>风险分组</span><b aria-hidden="true">→</b><span>预测比较</span></div></div>
-        <div class="case-copy"><p class="case-type">机器学习 · APMCM B 题</p><h3>洪水风险评估与预测</h3><p>比较线性回归、随机森林和多层感知机，检查简化特征集的预测表现。</p><button type="button" data-dialog="flood-details">阅读案例 <span aria-hidden="true">↗</span></button></div>
-      </article>
-      <article class="case-card" data-case="model">
-        <div class="case-art art-carbon"><span>杭州浙闽片流域</span><strong>4<small> 组模型</small></strong><div class="art-flow"><span>特征降维</span><b aria-hidden="true">→</b><span>参数搜索</span><b aria-hidden="true">→</b><span>误差核对</span></div></div>
-        <div class="case-copy"><p class="case-type">特征工程 · 数据课程研究</p><h3>水质总磷浓度预测</h3><p>比较 PCA、网格搜索和粒子群优化对 XGBoost 预测误差的影响。</p><button type="button" data-dialog="phos-details">阅读案例 <span aria-hidden="true">↗</span></button></div>
-      </article>
-    </div>
-  </section>
 
-  <section class="about-section" id="about" aria-labelledby="about-title">
-    <div class="shell about">
-      <div><p class="eyebrow"><span></span> 关于我</p><h2 id="about-title">曾雨寒</h2><p>中国地质大学（武汉）应用统计学硕士在读，求职方向为数据分析和数据产品运营。每周可实习 5 天，可长期实习。</p><a class="button primary" href="mailto:1146585955@qq.com">邮件联系 <span aria-hidden="true">↗</span></a></div>
-      <dl class="skill-grid"><div><dt>取数与核对</dt><dd>MySQL 多表 JOIN、CTE、窗口函数，Excel Power Query 与透视表</dd></div><div><dt>指标与可视化</dt><dd>转化漏斗、渠道归因、D7 留存，Tableau 参数与联动筛选</dd></div><div><dt>统计与建模</dt><dd>Python / R，问卷信效度、回归、聚类、时间序列与模型评估</dd></div><div><dt>竞赛与荣誉</dt><dd>数维杯大学生数学建模挑战赛全国一等奖、能源经济学术创意大赛省二等奖、市场调查与分析大赛省二等奖、全国大学生统计建模大赛江西赛区三等奖</dd></div></dl>
+  <section id="about" class="about-section shell" aria-labelledby="about-title">
+    <div><p class="eyebrow">关于我</p><h2 id="about-title">曾雨寒</h2>
+      <p>中国地质大学（武汉）应用统计学硕士在读，本科毕业于江西水利电力大学应用统计学专业。希望从事数据分析或数据产品运营，意向城市不限。</p>
+      <a href="mailto:1146585955@qq.com" class="email">1146585955@qq.com <span aria-hidden="true">↗</span></a>
     </div>
+    <dl class="skill-grid">
+      <div><dt>取数与分析</dt><dd>MySQL 多表查询、CTE 与窗口函数，Excel Power Query 与数据透视表，Python 数据清洗和自动化。</dd></div>
+      <div><dt>增长与可视化</dt><dd>客户分层、队列复购、转化漏斗、渠道对比，Tableau 计算字段、参数和多视图联动。</dd></div>
+      <div><dt>统计与建模</dt><dd>Python、R、SPSS。问卷信效度检验、假设检验、回归、聚类与时间序列预测。</dd></div>
+      <div><dt>竞赛荣誉</dt><dd>数维杯大学生数学建模挑战赛全国一等奖，能源经济学术创意大赛、市场调查与分析大赛省二等奖，统计建模大赛江西赛区三等奖。</dd></div>
+    </dl>
   </section>
 </main>
 <footer><div class="shell footer"><span>曾雨寒 · 数据分析作品集</span><a href="#main">返回顶部 ↑</a></div></footer>
-
 <dialog id="metrics-details" aria-labelledby="metrics-title">
   <div class="modal">
     <button class="close" type="button" aria-label="关闭">×</button>
@@ -159,10 +265,13 @@
     <button class="close" type="button" aria-label="关闭">×</button>
     <p class="eyebrow"><span></span> 全国大学生能源经济学术创意大赛</p><h2 id="survey-title">南昌居民低碳消费调研</h2>
     <p>围绕低碳认知、意愿和行为的落差，分析哪些因素和实际消费行为相关。我参与问卷设计、清洗和统计分析。</p>
-    <dl class="definitions">
+    <section class="evidence"><div class="panel-head"><h3>逐步回归的标准化系数</h3></div>
+        <div id="survey-viz" aria-live="polite"></div>
+        <p>在保留的两个变量中，行为意愿的系数为 0.230，环境价值观为 0.144。样本中的关联可用于提出运营假设。</p><small>数据取自原报告表 29</small>
+      </section><dl class="definitions">
       <dt>样本与质量</dt><dd>团队正式调查回收 595 份，有效 557 份。正式问卷整体 Cronbach’s α 为 0.866。预调查 KMO 为 0.918。</dd>
       <dt>分析路径</dt><dd>基于消费行为、环境价值观、行为意愿、行为态度和感知行为控制设计量表。使用 SPSS 做探索性因子分析，并结合多元回归和二元 Logistic 回归检验变量关系。</dd>
-      <dt>发现和后续验证</dt><dd>样本中低碳意愿与行为的关联较强，实际行动仍存在提升空间。运营上可针对有意愿但未行动的人群测试简化引导，并以首个行动完成率为主指标。问卷与回归支持关联判断，干预效果需要实验验证。</dd>
+      <dt>发现和后续验证</dt><dd>样本中，行为意愿的标准化回归系数高于环境价值观，实际行动仍存在提升空间。运营上可针对有意愿但未行动的人群测试简化引导，并以首个行动完成率为主指标。问卷与回归支持关联判断，干预效果需要实验验证。</dd>
     </dl>
     <p class="source-note">来源　参赛报告《低碳消费，绿韵南昌》，正式调查及回归分析章节。</p>
   </div>
@@ -185,8 +294,11 @@
   <div class="modal">
     <button class="close" type="button" aria-label="关闭">×</button>
     <p class="eyebrow"><span></span> 时间序列分析课程</p><h2 id="carbon-title">广东碳价与波动分析</h2>
-    <p>5 人小组以广东碳市场省级核证减排量成交价为样本，分析价格变化与波动。我参与该课程项目。</p>
-    <dl class="definitions">
+    <p>5 人小组以广东碳市场省级核证减排量成交价为样本，分析价格变化与波动。</p>
+    <section class="evidence"><div class="panel-head"><h3>不同预测步长的区间宽度</h3></div>
+        <div id="carbon-viz" aria-live="polite"></div>
+        <p>第 1 步和第 10 步的区间宽度分别为 3.757 和 9.797 元/吨。远期估计的不确定性更大。</p><small>数据取自原报告表 3.9</small>
+      </section><dl class="definitions">
       <dt>数据与质量</dt><dd>样本覆盖 2015 年 5 月至 2024 年 4 月。报告采用低价交易筛除、缺口处理和连续序列检查，为时序建模准备数据。</dd>
       <dt>建模与诊断</dt><dd>通过平稳性检验和信息准则识别 ARIMA 模型，对残差检验 ARCH 效应，再用 GARCH 模型估计条件方差。</dd>
       <dt>监测应用</dt><dd>看板可把成交价趋势与波动指标并列，帮助识别需要进一步排查的时段。用于实际预警前，应按时间顺序做样本外回测，并记录政策或交易规则变化。</dd>
@@ -197,22 +309,34 @@
 <dialog id="market-details" aria-labelledby="market-title">
   <div class="modal"><button class="close" type="button" aria-label="关闭">×</button>
   <p class="eyebrow"><span></span> 市场研究 · 结构方程</p><h2 id="market-title">大学生补偿式养生行为研究</h2><p>结合深度访谈、问卷和结构方程，分析睡前拖延、内疚与补偿行为之间的关联。</p>
-  <dl class="definitions"><dt>研究设计</dt><dd>访谈 34 人，取得 30 份有效访谈。依据访谈编码及文献设计量表，正式调查回收 400 份，有效 383 份，有效率 95.75%。</dd><dt>分析方法</dt><dd>团队检验量表信效度，并用结构方程估计路径，分析睡前拖延、内疚心理、身体焦虑与补偿式养生行为之间的关联。</dd><dt>分析应用</dt><dd>可将访谈与量表结合用于用户需求分群。路径分析基于横截面样本，干预效果需要追踪或实验验证。</dd></dl><p class="source-note">来源　团队参赛调研报告，摘要和实证分析章节。</p></div>
+  <section class="evidence"><div class="panel-head"><h3>两条中介路径的估计值</h3></div>
+        <div id="market-viz" aria-live="polite"></div>
+        <p>两条路径的 Bootstrap 95% 置信区间均未跨零。两项估计之差是否显著，仍需单独检验。</p><small>数据取自原报告表 18、19</small>
+      </section><dl class="definitions"><dt>研究设计</dt><dd>访谈 34 人，取得 30 份有效访谈。依据访谈编码及文献设计量表，正式调查回收 400 份，有效 383 份，有效率 95.75%。</dd><dt>分析方法</dt><dd>团队检验量表信效度，并用结构方程估计路径，分析睡前拖延、内疚心理、身体焦虑与补偿式养生行为之间的关联。</dd><dt>分析应用</dt><dd>可将访谈与量表结合用于用户需求分群。路径分析基于横截面样本，干预效果需要追踪或实验验证。</dd></dl><p class="source-note">来源　团队参赛调研报告，摘要和实证分析章节。</p></div>
 </dialog>
 <dialog id="city-details" aria-labelledby="city-title">
   <div class="modal"><button class="close" type="button" aria-label="关闭">×</button>
   <p class="eyebrow"><span></span> 指标体系 · 数维杯 D 题</p><h2 id="city-title">双城住房市场与服务韧性评估</h2><p>使用房价预测和多指标评价，定位城市服务与应急韧性的短板。</p>
-  <dl class="definitions"><dt>数据与问题</dt><dd>使用社区住房价格、城市统计和 POI 数据。先清洗与筛选特征，再分别建模房价与服务水平。</dd><dt>分析方法</dt><dd>比较线性回归、随机森林、SVR 和 XGBoost，团队报告采用随机森林预测房价。使用熵权 TOPSIS 评价服务和韧性。</dd><dt>应用边界</dt><dd>将评价短板映射到规划优先级。实际决策需要结合预算约束，并检验权重变动是否导致排名改变。</dd></dl><p class="source-note">来源　数维杯 D 题团队论文，问题 1–4。</p></div>
+  <section class="evidence"><div class="panel-head"><h3>长春房价模型对比</h3><select data-model="city" aria-label="选择评价指标"><option>R²</option><option>MAE</option><option>RMSE</option></select></div>
+        <div id="city-viz" aria-live="polite"></div>
+        <p>随机森林的 R² 比 XGBoost 高 0.197。切换指标可查看绝对误差排名。服务水平评价另计，网点数量还需结合人口规模与可达性解读。</p><small>数据取自原报告表 3</small>
+      </section><dl class="definitions"><dt>数据与问题</dt><dd>使用社区住房价格、城市统计和 POI 数据。先清洗与筛选特征，再分别建模房价与服务水平。</dd><dt>分析方法</dt><dd>比较线性回归、随机森林、SVR 和 XGBoost，长春样本中，随机森林的 R² 最高。使用熵权 TOPSIS 评价服务和韧性。</dd><dt>应用边界</dt><dd>将评价短板映射到规划优先级。实际决策需要结合预算约束，并检验权重变动是否导致排名改变。</dd></dl><p class="source-note">来源　数维杯 D 题团队论文，问题 1–4。</p></div>
 </dialog>
 <dialog id="flood-details" aria-labelledby="flood-title">
   <div class="modal"><button class="close" type="button" aria-label="关闭">×</button>
   <p class="eyebrow"><span></span> 机器学习 · APMCM B 题</p><h2 id="flood-title">洪水风险评估与预测</h2><p>比较线性回归、随机森林和多层感知机，检查简化特征集的预测表现。</p>
-  <dl class="definitions"><dt>指标筛选</dt><dd>团队使用分布检验和 Spearman 相关分析，梳理地形排水、季风强度、河流管理和基础设施等候选指标。</dd><dt>风险与预测</dt><dd>以 K-means 划分风险组，结合熵权与树模型评估预警变量。比较线性回归、随机森林回归和 MLP。</dd><dt>应用边界</dt><dd>赛题样本支持候选模型比较。推广前需做跨地区与跨时段验证，并分别评估漏报和误报。</dd></dl><p class="source-note">来源　《基于 MLP 模型下的洪水灾害的数据分析与预测》，摘要和模型建立章节。</p></div>
+  <section class="evidence"><div class="panel-head"><h3>测试集误差对比</h3><select data-model="flood" aria-label="选择评价指标"><option>MAE</option><option>MSE</option></select></div>
+        <div id="flood-viz" aria-live="polite"></div>
+        <p>按 7∶3 划分训练集与测试集。MLP 的平均绝对误差比线性回归低约 2.3%，如需部署，还应比较训练与推理成本。</p><small>数据取自原报告表 6</small>
+      </section><dl class="definitions"><dt>指标筛选</dt><dd>团队使用分布检验和 Spearman 相关分析，梳理地形排水、季风强度、河流管理和基础设施等候选指标。</dd><dt>风险与预测</dt><dd>以 K-means 划分风险组，结合熵权与树模型评估预警变量。比较线性回归、随机森林回归和 MLP。</dd><dt>应用边界</dt><dd>赛题样本支持候选模型比较。推广前需做跨地区与跨时段验证，并分别评估漏报和误报。</dd></dl><p class="source-note">来源　《基于 MLP 模型下的洪水灾害的数据分析与预测》，摘要和模型建立章节。</p></div>
 </dialog>
 <dialog id="phos-details" aria-labelledby="phos-title">
   <div class="modal"><button class="close" type="button" aria-label="关闭">×</button>
   <p class="eyebrow"><span></span> 特征工程 · 数据课程研究</p><h2 id="phos-title">水质总磷浓度预测</h2><p>比较 PCA、网格搜索和粒子群优化对 XGBoost 预测误差的影响。</p>
-  <dl class="definitions"><dt>模型比较</dt><dd>设置 XGBoost、PCA-XGBoost、PCA-网格搜索-XGBoost 与 PCA-PSO-XGBoost 四组实验。</dd><dt>样本结果</dt><dd>原报告表 4 中，PCA-PSO-XGBoost 在列示指标上的误差最低。该结论限于所用样本和实验设置。</dd><dt>复核设计</dt><dd>在训练折内拟合 PCA 与选择参数，并按时间顺序做样本外回测，再核对误差单位与基线口径。</dd></dl><p class="source-note">来源　《基于 PCA 的 PSO-XGBoost 模型在水质预测中的应用》，表 4。</p></div>
+  <section class="evidence"><div class="panel-head"><h3>降维后调参带来的变化</h3><select data-model="phos" aria-label="选择评价指标"><option>RMSE</option><option>MAE</option></select></div>
+        <div id="phos-viz" aria-live="polite"></div>
+        <p>同用 PCA，粒子群优化相对网格搜索的 RMSE 下降约 2.5%。图中按原表的倍率换算，三组模型共用相同刻度。</p><small>数据取自原报告表 4</small>
+      </section><dl class="definitions"><dt>模型比较</dt><dd>设置 XGBoost、PCA-XGBoost、PCA-网格搜索-XGBoost 与 PCA-PSO-XGBoost 四组实验。</dd><dt>样本结果</dt><dd>原报告表 4 中，PCA-PSO-XGBoost 在列示指标上的误差最低。该结论限于所用样本和实验设置。</dd><dt>复核设计</dt><dd>在训练折内拟合 PCA 与选择参数，并按时间顺序做样本外回测，再核对误差单位与基线口径。</dd></dl><p class="source-note">来源　《基于 PCA 的 PSO-XGBoost 模型在水质预测中的应用》，表 4。</p></div>
 </dialog>
 </body>
 </html>

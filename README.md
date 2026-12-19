@@ -1,28 +1,26 @@
 # 曾雨寒 · 数据分析作品集
 
-应用统计学硕士在读，求职方向为数据分析和数据产品运营。主页包含渠道增长看板、真实案例及联系方式。
+[浏览作品集](https://zyh14.github.io/data-portfolio/) · [电商复购分析](https://zyh14.github.io/data-portfolio/rfm.html) · [增长看板](https://zyh14.github.io/data-portfolio/#dashboard)
 
-## 打开网页
+中国地质大学（武汉）应用统计学硕士在读，求职方向为数据分析与数据产品运营。作品集展示客户分层、渠道转化、问卷研究及预测模型评估。
 
-双击 index.html 即可预览。看板筛选、模型比较和数据导出均可在本地使用。
+## 电商客户价值与复购
 
-## 发布到 GitHub Pages
+- 对 541,910 行交易明细进行清洗，按发票和客户去重，最终纳入 4,314 名客户。936 名重要价值客户占人数的 21.7%，贡献了 64.5% 的正向购买金额。
+- [队列热力图](https://zyh14.github.io/data-portfolio/rfm.html#cohort)按样本内首次购买月分组，观察后续每月复购情况。2011 年 11 月的购买者中，80.5% 此前买过。10 月首购客户中，23.8% 在 11 月再次购买。这两个比率的分母分别是当月购买者和上月首购者。
+- 数据来自 Daqing Chen 的 [Online Retail II](https://doi.org/10.24432/C5CG6D)，取 Year 2010-2011 工作表。数据许可证为 CC BY 4.0。网站仅发布汇总数据，购买金额未抵扣退款。主页曲面按月份和小时聚合，使用 2011 年 1 月至 11 月的完整月份，标注来自实际分组值。
+- [MySQL 查询](analysis/rfm_mysql.sql)包括 RFM 分位打分、复购客占比和首购队列分析。安装 openpyxl 后，运行 `python analysis/build_rfm.py path/to/online_retail_II.xlsx` 可用 Python 和 SQLite 复算并更新 data/rfm.js。
 
-1. 在自己的 GitHub 账号下创建公开仓库，例如 data-portfolio。
-2. 将本文件所在目录的全部内容上传至仓库的 main 分支根目录，保留 analysis、data 及 .nojekyll。私人简历文件保存在上一层目录。
-3. 在仓库 Settings → Pages 中将 Source 选为 Deploy from a branch，再选 main 和 /(root)，保存。
-4. 发布完成后，以 Pages 设置显示的链接为准。仓库名为 data-portfolio 时，网址通常是 https://你的GitHub用户名.github.io/data-portfolio/。
+## 渠道增长与转化
 
-[GitHub Pages 官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+以低碳调研为背景，使用模拟事件演示注册、激活和 D7 留存的分析过程。增长测算在固定访客数的假设下比较两步转化率的影响，实际收益需通过实验验证。
 
-## 数据与复算
+运行 `python analysis/build_demo.py` 可在 SQLite 中重建模拟事件，并用 [漏斗查询](analysis/funnel.sql)计算各周和各渠道的指标，更新 data/growth.js。
 
-- 增长看板基于 2025 年 7 月至 8 月的模拟事件，展示以低碳调研为灵感设计的运营分析。渠道、转化及留存数字均为模拟。
-- 运行 python analysis/build_demo.py 可在 SQLite 中重建模拟事件，并以 funnel.sql 计算每周和各渠道的分子、分母，更新 data/growth.js。Python 3 标准库即可运行。
-- 案例展示源自团队调研、建模竞赛和课程材料中的汇总结果与方法。页面注明来源及指标口径。
+## 统计建模与用户研究
 
-## 电商 RFM 分层
+其余七个项目基于竞赛、调研和课程材料。项目详情包含数据来源、方法、结果及解读限制。可切换房价模型的评价指标，或调整水库和预测周期，比较不同模型的表现。
 
-- rfm.html 展示八类客户分层和月度复购客占比。网站发布的是汇总统计。
-- 数据来源为 Daqing Chen 的 [Online Retail II](https://doi.org/10.24432/C5CG6D)，取 Year 2010-2011 工作表。数据许可证为 CC BY 4.0。
-- analysis/rfm_mysql.sql 为 MySQL 8.0 查询。复算网站汇总时先安装 openpyxl，然后运行 python analysis/build_rfm.py path/to/online_retail_II.xlsx，脚本使用 SQLite 并更新 data/rfm.js。
+## 本地预览
+
+下载并解压后打开 index.html，保持 analysis 和 data 两个文件夹的相对位置。交互图表、查询文件和 CSV 导出均可离线使用。

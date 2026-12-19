@@ -47,13 +47,49 @@ def load(db, path):
                     continue
                 price_units = int((Decimal(str(price)) * 10000).quantize(Decimal(1), rounding=ROUND_HALF_UP))
                 if price_units > 0:
-                    yield (order, str(customer).strip(), time.date().isoformat(), int(quantity) * price_units)
+                    yield (order, str(customer).strip(), time.date().isoformat(), time.hour, int(quantity) * price_units)
 
-        db.execute("CREATE TABLE orders (invoice TEXT, customer TEXT, day TEXT, amount INTEGER)")
-        db.executemany("INSERT INTO orders VALUES (?, ?, ?, ?)", transactions())
+        db.execute("CREATE TABLE orders (invoice TEXT, customer TEXT, day TEXT, hour INTEGER, amount INTEGER)")
+        db.executemany("INSERT INTO orders VALUES (?, ?, ?, ?, ?)", transactions())
     finally:
         workbook.close()
     return source
+
+
+def cohort_retention(db):
+    # Exclude the last, incomplete month. M0 is the first observed purchase.
+    rows = db.execute("""
+        WITH activity AS (
+          SELECT DISTINCT customer, substr(day,1,7) AS month FROM orders
+          WHERE day < '2011-12-01'
+        ), cohorts AS (
+          SELECT customer, MIN(month) AS origin FROM activity GROUP BY customer
+        )
+        SELECT origin, month, COUNT(*) AS buyers FROM activity
+        JOIN cohorts USING(customer) GROUP BY origin, month ORDER BY origin, month
+    """)
+    calendar = ["2010-12"] + [f"2011-{month:02d}" for month in range(1, 12)]
+    counts = [[0] * (len(calendar) - i) for i in range(len(calendar))]
+    for origin, month, buyers in rows:
+        index = calendar.index(origin)
+        counts[index][calendar.index(month) - index] = buyers
+    for month_index, month in enumerate(calendar):
+        active = db.execute("SELECT COUNT(DISTINCT customer) FROM orders WHERE substr(day,1,7) = ?", (month,)).fetchone()[0]
+        assert sum(counts[i][month_index - i] for i in range(month_index + 1)) == active
+    return counts
+
+
+def hourly_activity(db):
+    rows = db.execute("""
+        SELECT CAST(substr(day,6,2) AS INTEGER), hour, COUNT(DISTINCT invoice),
+               COUNT(DISTINCT customer), SUM(amount)
+        FROM orders WHERE day >= '2011-01-01' AND day < '2011-12-01'
+        GROUP BY substr(day,1,7), hour
+    """)
+    matrix = [[[0, 0, 0] for _ in range(24)] for _ in range(11)]
+    for month, hour, orders, buyers, amount in rows:
+        matrix[month - 1][hour] = [orders, buyers, round(amount / 10000, 2)]
+    return matrix
 
 
 def analyze(db, source):
@@ -105,6 +141,8 @@ def analyze(db, source):
         "meta": {**metadata, "source": source},
         "segments": [{"name": name, **segments[code]} for code, name in GROUPS.items()],
         "months": months,
+        "cohorts": cohort_retention(db),
+        "hourly": hourly_activity(db),
     }
 
 
@@ -115,7 +153,7 @@ if __name__ == "__main__":
     with sqlite3.connect(":memory:") as connection:
         data = analyze(connection, load(connection, arguments.workbook))
     (ROOT / "data" / "rfm.js").write_text(
-        "const rfmData = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8"
+        "const rfmData = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
     print(data["meta"])
 

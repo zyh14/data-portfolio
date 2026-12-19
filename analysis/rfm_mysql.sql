@@ -59,3 +59,38 @@ SELECT purchase_month, COUNT(*) AS active_customers,
 FROM activity JOIN first_seen USING (customer)
 GROUP BY purchase_month
 ORDER BY purchase_month;
+
+-- Monthly retention by first observed purchase. Each customer can contribute
+-- once per calendar month. Exclude the incomplete final month (December 2011).
+WITH RECURSIVE calendar AS (
+    SELECT DATE('2010-12-01') AS month_start
+    UNION ALL
+    SELECT DATE_ADD(month_start, INTERVAL 1 MONTH)
+    FROM calendar WHERE month_start < '2011-11-01'
+), activity AS (
+    SELECT DISTINCT TRIM(customer_id) AS customer,
+           DATE(DATE_FORMAT(invoice_time, '%Y-%m-01')) AS purchase_month
+    FROM raw_orders
+    WHERE quantity > 0 AND unit_price > 0
+      AND invoice_time >= '2010-12-01' AND invoice_time < '2011-12-01'
+      AND TRIM(invoice_no) <> '' AND UPPER(TRIM(invoice_no)) NOT LIKE 'C%'
+      AND customer_id IS NOT NULL AND TRIM(customer_id) <> ''
+      AND TRIM(stock_code) REGEXP '^[0-9]{5}$'
+), first_seen AS (
+    SELECT customer, MIN(purchase_month) AS first_month
+    FROM activity GROUP BY customer
+), cohort_size AS (
+    SELECT first_month, COUNT(*) AS buyers FROM first_seen GROUP BY first_month
+), returned AS (
+    SELECT first_month, purchase_month, COUNT(*) AS buyers
+    FROM activity JOIN first_seen USING (customer)
+    WHERE purchase_month > first_month
+    GROUP BY first_month, purchase_month
+)
+SELECT c.first_month, c.buyers AS cohort_buyers,
+       TIMESTAMPDIFF(MONTH, c.first_month, d.month_start) AS months_since_first,
+       d.month_start AS observation_month, COALESCE(r.buyers, 0) AS return_buyers,
+       ROUND(100.0 * COALESCE(r.buyers, 0) / c.buyers, 1) AS retention_pct
+FROM cohort_size c JOIN calendar d ON d.month_start > c.first_month
+LEFT JOIN returned r ON r.first_month = c.first_month AND r.purchase_month = d.month_start
+ORDER BY c.first_month, d.month_start;
